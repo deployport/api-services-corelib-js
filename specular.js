@@ -13,117 +13,117 @@ export class ServiceSignatureV1 {
 const _pkg = new Metadata.Package("deployport", "corelib");
 /** Struct metadata
 */
-export const AccessDeniedProblemMeta = new Metadata.Struct(_pkg, "AccessDeniedProblem");
-new Metadata.Property(AccessDeniedProblemMeta, "message", {
+export const AccessDeniedErrorMeta = new Metadata.Struct(_pkg, "AccessDeniedError");
+new Metadata.Property(AccessDeniedErrorMeta, "message", {
     NonNullable: true,
     SubType: "builtin",
     Builtin: "string"
 });
-/** struct AccessDeniedProblem
+/** struct AccessDeniedError
 */
-export class AccessDeniedProblem extends Runtime.RpcError {
+export class AccessDeniedError extends Runtime.RpcError {
     get __structPath() {
-        return AccessDeniedProblemMeta.path;
+        return AccessDeniedErrorMeta.path;
     }
 }
-AccessDeniedProblemMeta.problemInstantiate = (msg) => new AccessDeniedProblem(msg);
+AccessDeniedErrorMeta.problemInstantiate = (msg) => new AccessDeniedError(msg);
 /** Struct metadata
 */
-export const ForbiddenProblemMeta = new Metadata.Struct(_pkg, "ForbiddenProblem");
-new Metadata.Property(ForbiddenProblemMeta, "message", {
+export const ForbiddenErrorMeta = new Metadata.Struct(_pkg, "ForbiddenError");
+new Metadata.Property(ForbiddenErrorMeta, "message", {
     NonNullable: true,
     SubType: "builtin",
     Builtin: "string"
 });
-/** struct ForbiddenProblem
+/** struct ForbiddenError
 */
-export class ForbiddenProblem extends Runtime.RpcError {
+export class ForbiddenError extends Runtime.RpcError {
     get __structPath() {
-        return ForbiddenProblemMeta.path;
+        return ForbiddenErrorMeta.path;
     }
 }
-ForbiddenProblemMeta.problemInstantiate = (msg) => new ForbiddenProblem(msg);
+ForbiddenErrorMeta.problemInstantiate = (msg) => new ForbiddenError(msg);
 /** Struct metadata
 */
-export const ProblemActionMeta = new Metadata.Struct(_pkg, "ProblemAction");
-new Metadata.Property(ProblemActionMeta, "id", {
+export const ErrorActionMeta = new Metadata.Struct(_pkg, "ErrorAction");
+new Metadata.Property(ErrorActionMeta, "id", {
     NonNullable: true,
     SubType: "builtin",
     Builtin: "string"
 });
-new Metadata.Property(ProblemActionMeta, "locale", {
+new Metadata.Property(ErrorActionMeta, "locale", {
     NonNullable: false,
     SubType: "builtin",
     Builtin: "string"
 });
-new Metadata.Property(ProblemActionMeta, "title", {
+new Metadata.Property(ErrorActionMeta, "title", {
     NonNullable: true,
     SubType: "builtin",
     Builtin: "string"
 });
-new Metadata.Property(ProblemActionMeta, "url", {
+new Metadata.Property(ErrorActionMeta, "url", {
     NonNullable: false,
     SubType: "builtin",
     Builtin: "string"
 });
 /** Struct metadata
 */
-export const ThrottledProblemMeta = new Metadata.Struct(_pkg, "ThrottledProblem");
-new Metadata.Property(ThrottledProblemMeta, "actions", {
+export const ThrottledErrorMeta = new Metadata.Struct(_pkg, "ThrottledError");
+new Metadata.Property(ThrottledErrorMeta, "actions", {
     NonNullable: true,
     SubType: "array",
     Item: {
         NonNullable: true,
         SubType: "userDefined",
-        Type: SpecularPackage().requireTypeByName("ProblemAction")
+        Type: SpecularPackage().requireTypeByName("ErrorAction")
     }
 });
-new Metadata.Property(ThrottledProblemMeta, "message", {
+new Metadata.Property(ThrottledErrorMeta, "message", {
     NonNullable: true,
     SubType: "builtin",
     Builtin: "string"
 });
-new Metadata.Property(ThrottledProblemMeta, "retryAfterMs", {
+new Metadata.Property(ThrottledErrorMeta, "retryAfterMs", {
     NonNullable: false,
     SubType: "builtin",
     Builtin: "int64"
 });
 /** Raised when the caller is being throttled and should retry later.
 */
-export class ThrottledProblem extends Runtime.RpcError {
+export class ThrottledError extends Runtime.RpcError {
     actions = [];
     retryAfterMs = null;
     get __structPath() {
-        return ThrottledProblemMeta.path;
+        return ThrottledErrorMeta.path;
     }
 }
-ThrottledProblemMeta.problemInstantiate = (msg) => new ThrottledProblem(msg);
+ThrottledErrorMeta.problemInstantiate = (msg) => new ThrottledError(msg);
 /** Struct metadata
 */
-export const QuotaExceededProblemMeta = new Metadata.Struct(_pkg, "QuotaExceededProblem");
-new Metadata.Property(QuotaExceededProblemMeta, "actions", {
+export const QuotaExceededErrorMeta = new Metadata.Struct(_pkg, "QuotaExceededError");
+new Metadata.Property(QuotaExceededErrorMeta, "actions", {
     NonNullable: true,
     SubType: "array",
     Item: {
         NonNullable: true,
         SubType: "userDefined",
-        Type: SpecularPackage().requireTypeByName("ProblemAction")
+        Type: SpecularPackage().requireTypeByName("ErrorAction")
     }
 });
-new Metadata.Property(QuotaExceededProblemMeta, "message", {
+new Metadata.Property(QuotaExceededErrorMeta, "message", {
     NonNullable: true,
     SubType: "builtin",
     Builtin: "string"
 });
 /** Raised when a resource quota has been exceeded.
 */
-export class QuotaExceededProblem extends Runtime.RpcError {
+export class QuotaExceededError extends Runtime.RpcError {
     actions = [];
     get __structPath() {
-        return QuotaExceededProblemMeta.path;
+        return QuotaExceededErrorMeta.path;
     }
 }
-QuotaExceededProblemMeta.problemInstantiate = (msg) => new QuotaExceededProblem(msg);
+QuotaExceededErrorMeta.problemInstantiate = (msg) => new QuotaExceededError(msg);
 export function SpecularPackage() {
     return _pkg;
 }

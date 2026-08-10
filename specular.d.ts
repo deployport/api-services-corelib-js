@@ -12,41 +12,41 @@ export declare class ServiceSignatureV1 {
 }
 /** Struct metadata
 */
-export declare const AccessDeniedProblemMeta: Metadata.Struct;
-/** struct AccessDeniedProblem
+export declare const AccessDeniedErrorMeta: Metadata.Struct;
+/** struct AccessDeniedError
 */
-export interface AccessDeniedProblemProperties {
+export interface AccessDeniedErrorProperties {
     /** message property
 */
     message: string;
 }
-/** struct AccessDeniedProblem
+/** struct AccessDeniedError
 */
-export declare class AccessDeniedProblem extends Runtime.RpcError implements AccessDeniedProblemProperties, Runtime.StructInterface {
+export declare class AccessDeniedError extends Runtime.RpcError implements AccessDeniedErrorProperties, Runtime.StructInterface {
     get __structPath(): Metadata.StructPath;
 }
 /** Struct metadata
 */
-export declare const ForbiddenProblemMeta: Metadata.Struct;
-/** struct ForbiddenProblem
+export declare const ForbiddenErrorMeta: Metadata.Struct;
+/** struct ForbiddenError
 */
-export interface ForbiddenProblemProperties {
+export interface ForbiddenErrorProperties {
     /** message property
 */
     message: string;
 }
-/** struct ForbiddenProblem
+/** struct ForbiddenError
 */
-export declare class ForbiddenProblem extends Runtime.RpcError implements ForbiddenProblemProperties, Runtime.StructInterface {
+export declare class ForbiddenError extends Runtime.RpcError implements ForbiddenErrorProperties, Runtime.StructInterface {
     get __structPath(): Metadata.StructPath;
 }
 /** Struct metadata
 */
-export declare const ProblemActionMeta: Metadata.Struct;
+export declare const ErrorActionMeta: Metadata.Struct;
 /** A localized call-to-action surfaced alongside a problem. Title and URL
 * are already resolved to a specific locale; clients render them as-is.
 */
-export interface ProblemActionProperties {
+export interface ErrorActionProperties {
     /** Optional stable identifier. Clients can key on it to apply custom
 * presentation (icon, ordering) per well-known action.
 */
@@ -65,18 +65,18 @@ export interface ProblemActionProperties {
 /** A localized call-to-action surfaced alongside a problem. Title and URL
 * are already resolved to a specific locale; clients render them as-is.
 */
-export interface ProblemAction extends ProblemActionProperties, Runtime.StructInterface {
+export interface ErrorAction extends ErrorActionProperties, Runtime.StructInterface {
 }
 /** Struct metadata
 */
-export declare const ThrottledProblemMeta: Metadata.Struct;
+export declare const ThrottledErrorMeta: Metadata.Struct;
 /** Raised when the caller is being throttled and should retry later.
 */
-export interface ThrottledProblemProperties {
+export interface ThrottledErrorProperties {
     /** Optional calls-to-action to help the caller (e.g. support, upgrade,
 * docs links), ordered most-specific first. Empty when none apply.
 */
-    actions: (ProblemActionProperties)[];
+    actions: (ErrorActionProperties)[];
     /** message property
 */
     message: string;
@@ -86,29 +86,29 @@ export interface ThrottledProblemProperties {
 }
 /** Raised when the caller is being throttled and should retry later.
 */
-export declare class ThrottledProblem extends Runtime.RpcError implements ThrottledProblemProperties, Runtime.StructInterface {
-    actions: (ProblemActionProperties)[];
+export declare class ThrottledError extends Runtime.RpcError implements ThrottledErrorProperties, Runtime.StructInterface {
+    actions: (ErrorActionProperties)[];
     retryAfterMs: number | null;
     get __structPath(): Metadata.StructPath;
 }
 /** Struct metadata
 */
-export declare const QuotaExceededProblemMeta: Metadata.Struct;
+export declare const QuotaExceededErrorMeta: Metadata.Struct;
 /** Raised when a resource quota has been exceeded.
 */
-export interface QuotaExceededProblemProperties {
+export interface QuotaExceededErrorProperties {
     /** Optional calls-to-action to help the caller (e.g. request an increase,
 * upgrade, docs links), ordered most-specific first. Empty when none apply.
 */
-    actions: (ProblemActionProperties)[];
+    actions: (ErrorActionProperties)[];
     /** message property
 */
     message: string;
 }
 /** Raised when a resource quota has been exceeded.
 */
-export declare class QuotaExceededProblem extends Runtime.RpcError implements QuotaExceededProblemProperties, Runtime.StructInterface {
-    actions: (ProblemActionProperties)[];
+export declare class QuotaExceededError extends Runtime.RpcError implements QuotaExceededErrorProperties, Runtime.StructInterface {
+    actions: (ErrorActionProperties)[];
     get __structPath(): Metadata.StructPath;
 }
 export declare function SpecularPackage(): Metadata.Package;

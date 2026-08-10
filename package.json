@@ -1,9 +1,18 @@
 {
     "name": "@deployport/api-services-corelib",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "description": "",
     "main": "./specular.js",
     "types": "./specular.d.ts",
+    "files": [
+        "specular.js",
+        "specular.d.ts",
+        "specular.ts",
+        "configurator/*.js",
+        "configurator/*.d.ts",
+        "configurator/*.ts",
+        "!configurator/*.test.ts"
+    ],
     "exports": {
         ".": {
             "types": "./specular.d.ts",

@@ -23,78 +23,78 @@ const _pkg = new Metadata.Package(
 
 /** Struct metadata
 */
-export const AccessDeniedProblemMeta = new Metadata.Struct(
+export const AccessDeniedErrorMeta = new Metadata.Struct(
     _pkg, 
-    "AccessDeniedProblem", 
+    "AccessDeniedError", 
 );
-new Metadata.Property(AccessDeniedProblemMeta, "message", {
+new Metadata.Property(AccessDeniedErrorMeta, "message", {
 NonNullable: true,
 SubType: "builtin",
 Builtin: "string"
 });
-/** struct AccessDeniedProblem
+/** struct AccessDeniedError
 */
-export interface AccessDeniedProblemProperties {
+export interface AccessDeniedErrorProperties {
     /** message property
 */
     message : string
 }
-/** struct AccessDeniedProblem
+/** struct AccessDeniedError
 */
-export class AccessDeniedProblem extends Runtime.RpcError implements AccessDeniedProblemProperties, Runtime.StructInterface {
+export class AccessDeniedError extends Runtime.RpcError implements AccessDeniedErrorProperties, Runtime.StructInterface {
     get __structPath(): Metadata.StructPath {
-        return AccessDeniedProblemMeta.path
+        return AccessDeniedErrorMeta.path
     }
 }
-AccessDeniedProblemMeta.problemInstantiate = (msg: string) => new AccessDeniedProblem(msg);
+AccessDeniedErrorMeta.problemInstantiate = (msg: string) => new AccessDeniedError(msg);
 /** Struct metadata
 */
-export const ForbiddenProblemMeta = new Metadata.Struct(
+export const ForbiddenErrorMeta = new Metadata.Struct(
     _pkg, 
-    "ForbiddenProblem", 
+    "ForbiddenError", 
 );
-new Metadata.Property(ForbiddenProblemMeta, "message", {
+new Metadata.Property(ForbiddenErrorMeta, "message", {
 NonNullable: true,
 SubType: "builtin",
 Builtin: "string"
 });
-/** struct ForbiddenProblem
+/** struct ForbiddenError
 */
-export interface ForbiddenProblemProperties {
+export interface ForbiddenErrorProperties {
     /** message property
 */
     message : string
 }
-/** struct ForbiddenProblem
+/** struct ForbiddenError
 */
-export class ForbiddenProblem extends Runtime.RpcError implements ForbiddenProblemProperties, Runtime.StructInterface {
+export class ForbiddenError extends Runtime.RpcError implements ForbiddenErrorProperties, Runtime.StructInterface {
     get __structPath(): Metadata.StructPath {
-        return ForbiddenProblemMeta.path
+        return ForbiddenErrorMeta.path
     }
 }
-ForbiddenProblemMeta.problemInstantiate = (msg: string) => new ForbiddenProblem(msg);
+ForbiddenErrorMeta.problemInstantiate = (msg: string) => new ForbiddenError(msg);
 /** Struct metadata
 */
-export const ProblemActionMeta = new Metadata.Struct(
+export const ErrorActionMeta = new Metadata.Struct(
     _pkg, 
-    "ProblemAction", 
+    "ErrorAction", 
 );
-new Metadata.Property(ProblemActionMeta, "id", {
+new Metadata.Property(ErrorActionMeta, "id", {
 NonNullable: true,
 SubType: "builtin",
 Builtin: "string"
 });
-new Metadata.Property(ProblemActionMeta, "locale", {
+new Metadata.Property(ErrorActionMeta, "locale", {
 NonNullable: false,
 SubType: "builtin",
 Builtin: "string"
 });
-new Metadata.Property(ProblemActionMeta, "title", {
+new Metadata.Property(ErrorActionMeta, "title", {
 NonNullable: true,
 SubType: "builtin",
 Builtin: "string"
 });
-new Metadata.Property(ProblemActionMeta, "url", {
+new Metadata.Property(ErrorActionMeta, "url", {
 NonNullable: false,
 SubType: "builtin",
 Builtin: "string"
@@ -102,7 +102,7 @@ Builtin: "string"
 /** A localized call-to-action surfaced alongside a problem. Title and URL
 * are already resolved to a specific locale; clients render them as-is.
 */
-export interface ProblemActionProperties {
+export interface ErrorActionProperties {
     /** Optional stable identifier. Clients can key on it to apply custom
 * presentation (icon, ordering) per well-known action.
 */
@@ -121,39 +121,39 @@ export interface ProblemActionProperties {
 /** A localized call-to-action surfaced alongside a problem. Title and URL
 * are already resolved to a specific locale; clients render them as-is.
 */
-export interface ProblemAction extends ProblemActionProperties, Runtime.StructInterface {}
+export interface ErrorAction extends ErrorActionProperties, Runtime.StructInterface {}
 /** Struct metadata
 */
-export const ThrottledProblemMeta = new Metadata.Struct(
+export const ThrottledErrorMeta = new Metadata.Struct(
     _pkg, 
-    "ThrottledProblem", 
+    "ThrottledError", 
 );
-new Metadata.Property(ThrottledProblemMeta, "actions", {
+new Metadata.Property(ThrottledErrorMeta, "actions", {
 NonNullable: true,
 SubType: "array",
 Item: {
 NonNullable: true,
 SubType: "userDefined",
-Type: SpecularPackage().requireTypeByName("ProblemAction")
+Type: SpecularPackage().requireTypeByName("ErrorAction")
 }
 });
-new Metadata.Property(ThrottledProblemMeta, "message", {
+new Metadata.Property(ThrottledErrorMeta, "message", {
 NonNullable: true,
 SubType: "builtin",
 Builtin: "string"
 });
-new Metadata.Property(ThrottledProblemMeta, "retryAfterMs", {
+new Metadata.Property(ThrottledErrorMeta, "retryAfterMs", {
 NonNullable: false,
 SubType: "builtin",
 Builtin: "int64"
 });
 /** Raised when the caller is being throttled and should retry later.
 */
-export interface ThrottledProblemProperties {
+export interface ThrottledErrorProperties {
     /** Optional calls-to-action to help the caller (e.g. support, upgrade,
 * docs links), ordered most-specific first. Empty when none apply.
 */
-    actions : (ProblemActionProperties)[]
+    actions : (ErrorActionProperties)[]
     /** message property
 */
     message : string
@@ -163,54 +163,54 @@ export interface ThrottledProblemProperties {
 }
 /** Raised when the caller is being throttled and should retry later.
 */
-export class ThrottledProblem extends Runtime.RpcError implements ThrottledProblemProperties, Runtime.StructInterface {
-    actions : (ProblemActionProperties)[] = []
+export class ThrottledError extends Runtime.RpcError implements ThrottledErrorProperties, Runtime.StructInterface {
+    actions : (ErrorActionProperties)[] = []
     retryAfterMs : number| null = null
     get __structPath(): Metadata.StructPath {
-        return ThrottledProblemMeta.path
+        return ThrottledErrorMeta.path
     }
 }
-ThrottledProblemMeta.problemInstantiate = (msg: string) => new ThrottledProblem(msg);
+ThrottledErrorMeta.problemInstantiate = (msg: string) => new ThrottledError(msg);
 /** Struct metadata
 */
-export const QuotaExceededProblemMeta = new Metadata.Struct(
+export const QuotaExceededErrorMeta = new Metadata.Struct(
     _pkg, 
-    "QuotaExceededProblem", 
+    "QuotaExceededError", 
 );
-new Metadata.Property(QuotaExceededProblemMeta, "actions", {
+new Metadata.Property(QuotaExceededErrorMeta, "actions", {
 NonNullable: true,
 SubType: "array",
 Item: {
 NonNullable: true,
 SubType: "userDefined",
-Type: SpecularPackage().requireTypeByName("ProblemAction")
+Type: SpecularPackage().requireTypeByName("ErrorAction")
 }
 });
-new Metadata.Property(QuotaExceededProblemMeta, "message", {
+new Metadata.Property(QuotaExceededErrorMeta, "message", {
 NonNullable: true,
 SubType: "builtin",
 Builtin: "string"
 });
 /** Raised when a resource quota has been exceeded.
 */
-export interface QuotaExceededProblemProperties {
+export interface QuotaExceededErrorProperties {
     /** Optional calls-to-action to help the caller (e.g. request an increase,
 * upgrade, docs links), ordered most-specific first. Empty when none apply.
 */
-    actions : (ProblemActionProperties)[]
+    actions : (ErrorActionProperties)[]
     /** message property
 */
     message : string
 }
 /** Raised when a resource quota has been exceeded.
 */
-export class QuotaExceededProblem extends Runtime.RpcError implements QuotaExceededProblemProperties, Runtime.StructInterface {
-    actions : (ProblemActionProperties)[] = []
+export class QuotaExceededError extends Runtime.RpcError implements QuotaExceededErrorProperties, Runtime.StructInterface {
+    actions : (ErrorActionProperties)[] = []
     get __structPath(): Metadata.StructPath {
-        return QuotaExceededProblemMeta.path
+        return QuotaExceededErrorMeta.path
     }
 }
-QuotaExceededProblemMeta.problemInstantiate = (msg: string) => new QuotaExceededProblem(msg);
+QuotaExceededErrorMeta.problemInstantiate = (msg: string) => new QuotaExceededError(msg);
 
 export function SpecularPackage() {
     return _pkg;
