@@ -124,6 +124,38 @@ export class QuotaExceededError extends Runtime.RpcError {
     }
 }
 QuotaExceededErrorMeta.problemInstantiate = (msg) => new QuotaExceededError(msg);
+/** Struct metadata
+*/
+export const PlanUpgradeRequiredErrorMeta = new Metadata.Struct(_pkg, "PlanUpgradeRequiredError");
+new Metadata.Property(PlanUpgradeRequiredErrorMeta, "actions", {
+    NonNullable: true,
+    SubType: "array",
+    Item: {
+        NonNullable: true,
+        SubType: "userDefined",
+        Type: SpecularPackage().requireTypeByName("ErrorAction")
+    }
+});
+new Metadata.Property(PlanUpgradeRequiredErrorMeta, "message", {
+    NonNullable: true,
+    SubType: "builtin",
+    Builtin: "string"
+});
+new Metadata.Property(PlanUpgradeRequiredErrorMeta, "namespace", {
+    NonNullable: true,
+    SubType: "builtin",
+    Builtin: "string"
+});
+/** Raised when the account's plan for a service does not include what was asked.
+*/
+export class PlanUpgradeRequiredError extends Runtime.RpcError {
+    actions = [];
+    namespace = '';
+    get __structPath() {
+        return PlanUpgradeRequiredErrorMeta.path;
+    }
+}
+PlanUpgradeRequiredErrorMeta.problemInstantiate = (msg) => new PlanUpgradeRequiredError(msg);
 export function SpecularPackage() {
     return _pkg;
 }

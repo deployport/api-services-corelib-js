@@ -211,6 +211,55 @@ export class QuotaExceededError extends Runtime.RpcError implements QuotaExceede
     }
 }
 QuotaExceededErrorMeta.problemInstantiate = (msg: string) => new QuotaExceededError(msg);
+/** Struct metadata
+*/
+export const PlanUpgradeRequiredErrorMeta = new Metadata.Struct(
+    _pkg, 
+    "PlanUpgradeRequiredError", 
+);
+new Metadata.Property(PlanUpgradeRequiredErrorMeta, "actions", {
+NonNullable: true,
+SubType: "array",
+Item: {
+NonNullable: true,
+SubType: "userDefined",
+Type: SpecularPackage().requireTypeByName("ErrorAction")
+}
+});
+new Metadata.Property(PlanUpgradeRequiredErrorMeta, "message", {
+NonNullable: true,
+SubType: "builtin",
+Builtin: "string"
+});
+new Metadata.Property(PlanUpgradeRequiredErrorMeta, "namespace", {
+NonNullable: true,
+SubType: "builtin",
+Builtin: "string"
+});
+/** Raised when the account's plan for a service does not include what was asked.
+*/
+export interface PlanUpgradeRequiredErrorProperties {
+    /** Optional calls-to-action to help the caller (e.g. get the plan),
+* ordered most-specific first. Empty when none apply.
+*/
+    actions : (ErrorActionProperties)[]
+    /** message property
+*/
+    message : string
+    /** The service whose plan does not include it, by its namespace.
+*/
+    namespace : string
+}
+/** Raised when the account's plan for a service does not include what was asked.
+*/
+export class PlanUpgradeRequiredError extends Runtime.RpcError implements PlanUpgradeRequiredErrorProperties, Runtime.StructInterface {
+    actions : (ErrorActionProperties)[] = []
+    namespace : string = ''
+    get __structPath(): Metadata.StructPath {
+        return PlanUpgradeRequiredErrorMeta.path
+    }
+}
+PlanUpgradeRequiredErrorMeta.problemInstantiate = (msg: string) => new PlanUpgradeRequiredError(msg);
 
 export function SpecularPackage() {
     return _pkg;
