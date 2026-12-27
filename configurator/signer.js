@@ -1,6 +1,6 @@
 import { Sha256 } from '@aws-crypto/sha256-js';
 import { ServiceSignatureV1, SignedOperationV1 } from '../specular.js';
-const VendorCode = 'dpp';
+const VendorCode = 'dp';
 /**
  * Replaces the `<region>` placeholder in the request URL and Host header with
  * the given region. Mirrors Go's `ReplaceRegionInRequest`. Runs for every

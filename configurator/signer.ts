@@ -9,7 +9,7 @@ type Credentials = {
     secret: string;
 }
 
-const VendorCode = 'dpp';
+const VendorCode = 'dp';
 
 /**
  * Replaces the `<region>` placeholder in the request URL and Host header with
