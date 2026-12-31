@@ -8,6 +8,20 @@ import {
 export class SignedOperationV1 {
 }
 
+/** Action and resource asserted against current identity permissions, can be used multiple times.
+*/
+export class RequiresPermission {
+    /** The action, with its service
+*/
+    public Action: string = '';
+    /** When the check runs. Absent means always
+*/
+    public Condition: string| null = null;
+    /** The resource, with its service. Values in angle brackets are filled in on each call
+*/
+    public Resource: string = '';
+}
+
 /** entity ServiceSignatureV1
 */
 export class ServiceSignatureV1 {

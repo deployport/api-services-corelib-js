@@ -3,6 +3,19 @@ import { Runtime, Metadata } from '@deployport/specular-runtime';
 */
 export declare class SignedOperationV1 {
 }
+/** Action and resource asserted against current identity permissions, can be used multiple times.
+*/
+export declare class RequiresPermission {
+    /** The action, with its service
+*/
+    Action: string;
+    /** When the check runs. Absent means always
+*/
+    Condition: string | null;
+    /** The resource, with its service. Values in angle brackets are filled in on each call
+*/
+    Resource: string;
+}
 /** entity ServiceSignatureV1
 */
 export declare class ServiceSignatureV1 {
