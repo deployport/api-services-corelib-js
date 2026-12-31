@@ -1,6 +1,6 @@
 {
     "name": "@deployport/api-services-corelib",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "description": "",
     "main": "./specular.js",
     "types": "./specular.d.ts",
